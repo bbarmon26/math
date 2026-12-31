@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>2027 Pro Reset & Kegel Coach</title>
+  <style>
+    :root {
+      --bg: linear-gradient(145deg, #eef2ff 0%, #f8fafc 50%, #ecfdf5 100%);
+      --card: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-grad: linear-gradient(135deg, #2563eb, #4f46e5);
+      --hold: #e11d48;
+      --rest: #059669;
+      --rest-grad: linear-gradient(135deg, #059669, #10b981);
+      --warn: #d97706;
+      --border: #e2e8f0;
+      --stage-bg: radial-gradient(circle at 50% 45%, #f1f5f9 0%, #e2e8f0 100%);
+      --shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08);
+    }
+    body.dark {
+      --bg: linear-gradient(145deg, #070b14 0%, #0f172a 55%, #051c18 100%);
+      --card: rgba(30, 41, 59, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-grad: linear-gradient(135deg, #3b82f6, #6366f1);
+      --hold: #fb7185;
+      --rest: #34d399;
+      --rest-grad: linear-gradient(135deg, #10b981, #059669);
+      --warn: #fbbf24;
+      --border: #334155;
+      --stage-bg: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 100%);
+      --shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 14px 32px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--primary-grad); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    header h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+    .icon-btn {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
+    /* Badges */
+    .badge {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.15); color: var(--rest); }
+    .badge.gold { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+
+    /* Kegel Auto Banner & Tabs */
+    .auto-banner {
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .tab.active {
+      background: var(--primary-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Visual Stage */
+    .visual-box {
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      background: var(--stage-bg);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-box.hold {
+      border-color: var(--hold);
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.24), inset 0 0 20px rgba(225, 29, 72, 0.08);
+    }
+    .visual-box.rest {
+      border-color: var(--rest);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2), inset 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+
+    /* Photo Controls Bar */
+    .photo-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+    .photo-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-btn.remove {
+      color: var(--hold);
+      border-color: rgba(225, 29, 72, 0.3);
+      display: none;
+    }
+
+    /* Real Photo Animated Container */
+    .real-photo-wrap {
+      display: none;
+      width: 100%;
+      height: 195px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: #0f172a;
+      align-items: center;
+      justify-content: center;
+    }
+    .real-photo-wrap.active { display: flex; }
+    .real-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1), filter 0.4s ease;
+      transform-origin: center bottom;
+      transform: translateY(6px) scale(1.02);
+    }
+    .visual-box.hold .real-photo-img {
+      transform: translateY(-14px) scale(1.08);
+      filter: brightness(1.06) contrast(1.05);
+    }
+    .visual-box.rest .real-photo-img {
+      transform: translateY(8px) scale(1);
+      filter: brightness(0.95);
+    }
+    .photo-arrow-overlay {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(225, 29, 72, 0.9);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+    }
+    .visual-box.hold .photo-arrow-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fallback SVG Stage */
+    .anatomy-svg {
+      width: 260px;
+      height: 170px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.28));
+    }
+    .anatomy-svg.hidden { display: none; }
+
+    .organ-group {
+      transform-origin: 72px 94px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
+      transform: translateY(6px) rotate(8deg);
+    }
+    .visual-box.hold .organ-group { transform: translateY(-14px) rotate(-18deg); }
+    .visual-box.rest .organ-group { transform: translateY(8px) rotate(10deg); }
+
+    .scrotum-group {
+      transform-origin: 84px 122px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+    .visual-box.hold .scrotum-group { transform: translateY(-12px) scaleY(0.92); }
+    .visual-box.rest .scrotum-group { transform: translateY(4px) scaleY(1.04); }
+
+    .pelvic-muscle {
+      transition: all 0.6s ease;
+      transform-origin: 125px 148px;
+    }
+    .visual-box.hold .pelvic-muscle {
+      stroke: #e11d48;
+      transform: translateY(-12px) scaleY(0.8);
+      filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.65));
+    }
+    .visual-box.rest .pelvic-muscle {
+      stroke: #10b981;
+      transform: translateY(3px) scaleY(1.05);
+    }
+
+    .lift-arrow { opacity: 0; transition: all 0.45s ease; transform: translateY(10px); }
+    .visual-box.hold .lift-arrow { opacity: 1; transform: translateY(-6px); }
+
+    /* Clean Timer HUD */
+    .hud-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .phase-label { font-size: 0.95rem; font-weight: 800; }
+    .rep-info { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .time-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: right;
+    }
+    .visual-box.hold .time-num { color: var(--hold); }
+    .visual-box.rest .time-num { color: var(--rest); }
+
+    /* Controls */
+    .controls { display: flex; gap: 10px; margin-top: 12px; }
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary-grad);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn.stop { background: #64748b; box-shadow: none; }
+    .btn.danger {
+      background: rgba(225, 29, 72, 0.12);
+      color: var(--hold);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      box-shadow: none;
+    }
+
+    /* Cooldown Box */
+    .cooldown-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cooldown-box.active { display: flex; }
+    .cooldown-time {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--warn);
+      font-variant-numeric: tabular-nums;
+    }
+    .skip-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Streak Hero */
+    .streak-hero {
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(37, 99, 235, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      margin-bottom: 12px;
+    }
+    .milestone-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--text);
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .live-streak {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--rest);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.4px;
+    }
+    .next-goal-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Stats Mini Grid */
+    .record-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .record-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .record-box strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .record-box.red-box strong { color: var(--hold); }
+
+    /* Real Monthly Calendar */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .cal-month-title { font-size: 0.95rem; font-weight: 800; }
+    .cal-nav-btn {
+      background: rgba(148, 163, 184, 0.14);
+      border: none;
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      position: relative;
+    }
+    .cal-cell.empty { border: none; background: transparent; }
+    .cal-cell.clean {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--rest);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .cal-cell.relapse {
+      background: var(--hold);
+      color: #fff;
+      border-color: var(--hold);
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35);
+    }
+    .cal-cell.today {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .cal-cell.today.relapse {
+      border: 2px solid #fff;
+      color: #fff;
+    }
+    .relapse-dot {
+      font-size: 0.58rem;
+      line-height: 1;
+      margin-top: 1px;
+      opacity: 0.92;
+    }
+    .cal-legend {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <h1>ফিটনেস ও ২০২৭ রিসেট</h1>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="vibToggle" title="হ্যাপটিক ট্যাপ">📳 চালু</button>
+        <button class="icon-btn" id="themeToggle" title="ডার্ক/লাইট মোড">🌓</button>
+      </div>
+    </header>
+
+    <!-- 1. Smart Kegel Coach (Top Position) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⚡ স্মার্ট কেগেল কোচ</div>
+        <span class="badge" id="autoLevelTag">🤖 অটো-লেভেল চালু</span>
+      </div>
+
+      <div class="auto-banner" id="autoProgressHint">
+        🌱 বিগিনার মোড (২১ সেট পূর্ণ হলে স্ট্যান্ডার্ড হবে)
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-beg" data-level="beg" data-sec="3" data-reps="10">🌱 বিগিনার<br><small>৩সে × ১০</small></button>
+        <button class="tab" id="tab-std" data-level="std" data-sec="5" data-reps="12">⚡ স্ট্যান্ডার্ড<br><small>৫সে × ১২</small></button>
+        <button class="tab" id="tab-adv" data-level="adv" data-sec="10" data-reps="10">🔥 অ্যাডভান্সড<br><small>১০সে × ১০</small></button>
+      </div>
+
+      <!-- Visual Stage (Supports User's Real Photo + Updated Foreskin SVG Fallback) -->
+      <div class="visual-box" id="visualBox">
+        <div class="photo-toolbar">
+          <label class="photo-btn" for="photoInput">📷 আসল ছবি দিন (প্রাইভেট)</label>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+          <button class="photo-btn remove" id="removePhotoBtn">✕ ছবি সরান</button>
+        </div>
+
+        <!-- Real Photo Animated Display -->
+        <div class="real-photo-wrap" id="realPhotoWrap">
+          <img id="realPhotoImg" class="real-photo-img" alt="Custom Visual" />
+          <div class="photo-arrow-overlay">▲ উপরে টেনে ধরুন</div>
+        </div>
+
+        <!-- Fallback SVG (Matched to 2nd Photo: Foreskin Covering Most of Glans, Tip Exposed) -->
+        <svg class="anatomy-svg" id="fallbackSvg" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="realShaftGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8a634e" />
+              <stop offset="30%" stop-color="#6e4b3a" />
+              <stop offset="75%" stop-color="#4e3225" />
+              <stop offset="100%" stop-color="#362016" />
+            </linearGradient>
+            <linearGradient id="foreskinCoverGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#825b47" />
+              <stop offset="50%" stop-color="#603f30" />
+              <stop offset="100%" stop-color="#3d261b" />
+            </linearGradient>
+            <radialGradient id="realGlansGrad" cx="45%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#e8a79c" />
+              <stop offset="50%" stop-color="#cc7e73" />
+              <stop offset="100%" stop-color="#8a443c" />
+            </radialGradient>
+            <radialGradient id="realScrotumGrad" cx="38%" cy="28%" r="74%">
+              <stop offset="0%" stop-color="#785341" />
+              <stop offset="55%" stop-color="#523629" />
+              <stop offset="100%" stop-color="#331e15" />
+            </radialGradient>
+            <linearGradient id="pelvisSkin" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9a725b" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#6b4838" stop-opacity="0.05" />
+            </linearGradient>
+          </defs>
+
+          <path d="M16 20 C46 24 64 46 70 72 L70 138 C52 146 28 148 16 148 Z" fill="url(#pelvisSkin)" />
+
+          <g class="lift-arrow">
+            <path d="M164 14 L173 27 H167 V43 H161 V27 H155 Z" fill="#e11d48" />
+          </g>
+
+          <g class="scrotum-group">
+            <path d="M60 104 C58 130 74 144 94 142 C112 140 120 124 114 106 C106 94 72 92 60 104 Z" fill="url(#realScrotumGrad)" />
+            <path d="M76 116 C79 128 90 134 101 129" stroke="#29160e" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+          </g>
+
+          <!-- Shaft + Foreskin Covering Lower/Mid Glans + Exposed Glans Tip -->
+          <g class="organ-group">
+            <path d="M62 72 C95 68 140 67 182 68 C190 68 194 74 194 84 C194 94 190 100 182 100 C140 101 95 102 62 104 Z" fill="url(#realShaftGrad)" />
+            <path d="M76 76 C108 73 142 72 168 73" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.14" />
+
+            <!-- Partially Exposed Glans Tip Peeking Out -->
+            <path d="M188 69.5 C204 70 218 76 218 84 C218 92 204 98 188 98.5 Z" fill="url(#realGlansGrad)" />
+            <ellipse cx="204" cy="78" rx="7" ry="2.8" fill="#ffffff" opacity="0.26" transform="rotate(14 204 78)" />
+            <path d="M215.5 81.5 L217 86.5" stroke="#6b2b25" stroke-width="1.4" stroke-linecap="round" />
+
+            <!-- Foreskin Rolled Forward Over Corona & Base of Glans -->
+            <path d="M158 66.5 C172 65.5 186 67 195 70.5 C198 76 198 92 195 97.5 C186 101 172 102.5 158 101.5 C163 92 163 76 158 66.5 Z" fill="url(#foreskinCoverGrad)" />
+            <!-- Foreskin Opening Rim & Wrinkles -->
+            <path d="M194 70.5 C190 77 190 91 194 97.5" stroke="#29150d" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <path d="M174 68.5 C177 77 177 91 174 99.5" stroke="#2e1a11" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+            <path d="M183 69 C185 77 185 91 183 99" stroke="#2e1a11" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+          </g>
+
+          <path class="pelvic-muscle" d="M44 146 Q114 166 188 144" stroke="#64748b" stroke-width="6.5" stroke-linecap="round" fill="none" />
+        </svg>
+
+        <!-- Clean Timer HUD -->
+        <div class="hud-bar">
+          <div>
+            <div class="phase-label" id="phaseText">✨ প্রস্তুত</div>
+            <div class="rep-info" id="repDisplay">রেপ: 0 / 10</div>
+          </div>
+          <div class="time-num" id="timeDisplay">3</div>
+        </div>
+      </div>
+
+      <p class="tip" id="breathTip">🧘 পেট ও উরু শিথিল রাখুন, স্বাভাবিক শ্বাস নিন।</p>
+
+      <div class="cooldown-box" id="cooldownBox">
+        <div>
+          <div style="font-size: 0.78rem; color: var(--muted);">⏳ পরবর্তী সেটের বিরতি চলছে</div>
+          <div class="cooldown-time" id="cooldownDisplay">03:00:00</div>
+        </div>
+        <button class="skip-btn" id="skipCooldownBtn">⏭️ বিরতি শেষ</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="startBtn">▶️ শুরু করুন</button>
+        <button class="btn stop" id="resetBtn">🔄 রিসেট</button>
+      </div>
+
+      <div class="stats-row">
+        <span>📊 আজকের সম্পন্ন সেট (লক্ষ্য: ৩টি)</span>
+        <span class="badge" id="todaySets">0 / 3 সেট</span>
+      </div>
+    </div>
+
+    <!-- 2. 2027 No Touch & Monthly Relapse Calendar -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔥 No Touch & No Porn ২০২৭</div>
+        <span class="badge green" id="targetStatus">🎯 লক্ষ্য: ৩০ দিন</span>
+      </div>
+
+      <div class="streak-hero">
+        <div class="milestone-pill" id="milestoneBadge">🎆 ২০২৭ নতুন শুরু</div>
+        <div class="live-streak" id="liveStreakText">০ দিন ০০ ঘণ্টা ০০ মি.</div>
+        <div class="next-goal-text" id="nextGoalText">পরবর্তী মাইলফলক: ৭ দিন</div>
+      </div>
+
+      <div class="record-row">
+        <div class="record-box">
+          🏆 সর্বোচ্চ রেকর্ড
+          <strong id="bestStreakText">0 দিন</strong>
+        </div>
+        <div class="record-box red-box">
+          🔴 এই মাসে ভুল
+          <strong id="monthRelapseCount">0 বার</strong>
+        </div>
+        <div class="record-box">
+          💪 মোট কেগেল সেট
+          <strong id="totalKegelSetsText">0 সেট</strong>
+        </div>
+      </div>
+
+      <!-- Real Monthly Calendar -->
+      <div class="cal-header">
+        <button class="cal-nav-btn" id="prevMonthBtn">‹</button>
+        <div class="cal-month-title" id="calMonthTitle">জানুয়ারি ২০২৭</div>
+        <button class="cal-nav-btn" id="nextMonthBtn">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="cal-legend">
+        <span><span class="legend-dot" style="background: rgba(16,185,129,0.5);"></span>সফল দিন</span>
+        <span><span class="legend-dot" style="background: var(--hold);"></span>হস্তমৈথুন (ভুল)</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn danger" id="relapseBtn">🔴 হস্তমৈথুন করেছি (রিসেট)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COOLDOWN_MS = 3 * 60 * 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const NEW_YEAR_2027 = new Date('2027-01-01T00:00:00').getTime();
+
+    const BN_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayKey() {
+      return formatDateKey(new Date());
+    }
+
+    let state = JSON.parse(localStorage.getItem('kegel2027GitHubPro')) || {
+      dark: false,
+      vibrate: true,
+      setsDate: getTodayKey(),
+      setsCount: 0,
+      totalSetsAllTime: 0,
+      manualLevel: null,
+      cooldownEnd: 0,
+      streakStart: NEW_YEAR_2027,
+      bestDays: 0,
+      relapses: []
+    };
+
+    if (!Array.isArray(state.relapses)) state.relapses = [];
+
+    if (state.setsDate !== getTodayKey()) {
+      state.setsDate = getTodayKey();
+      state.setsCount = 0;
+      state.cooldownEnd = 0;
+    }
+
+    const nowInit = new Date();
+    let viewYear = nowInit.getFullYear() < 2027 ? 2027 : nowInit.getFullYear();
+    let viewMonth = nowInit.getFullYear() < 2027 ? 0 : nowInit.getMonth();
+
+    function saveState() {
+      localStorage.setItem('kegel2027GitHubPro', JSON.stringify(state));
+      updateUI();
+    }
+
+    // Local Private Real Photo Handler (Stored safely in browser localStorage)
+    const photoInput = document.getElementById('photoInput');
+    const realPhotoWrap = document.getElementById('realPhotoWrap');
+    const realPhotoImg = document.getElementById('realPhotoImg');
+    const fallbackSvg = document.getElementById('fallbackSvg');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+    function loadSavedPhoto() {
+      const savedImg = localStorage.getItem('kegelCustomRealPhoto');
+      if (savedImg) {
+        realPhotoImg.src = savedImg;
+        realPhotoWrap.classList.add('active');
+        fallbackSvg.classList.add('hidden');
+        removePhotoBtn.style.display = 'inline-block';
+      } else {
+        realPhotoWrap.classList.remove('active');
+        fallbackSvg.classList.remove('hidden');
+        removePhotoBtn.style.display = 'none';
+      }
+    }
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          // Compress slightly so it always fits smoothly in localStorage
+          const canvas = document.createElement('canvas');
+          const maxDim = 650;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = (h * maxDim) / w; w = maxDim; }
+          else if (h > maxDim) { w = (w * maxDim) / h; h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          localStorage.setItem('kegelCustomRealPhoto', dataUrl);
+          loadSavedPhoto();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      if (confirm('আপনার সেভ করা ছবিটি কি সরাতে চান?')) {
+        localStorage.removeItem('kegelCustomRealPhoto');
+        photoInput.value = '';
+        loadSavedPhoto();
+      }
+    });
+
+    function cue(type) {
+      if (!state.vibrate || !navigator.vibrate) return;
+      if (type === 'hold') navigator.vibrate(45);
+      else if (type === 'rest') navigator.vibrate([35, 60, 35]);
+      else if (type === 'done') navigator.vibrate([60, 70, 60]);
+    }
+
+    function getAutoLevel() {
+      if (state.totalSetsAllTime >= 60) return 'adv';
+      if (state.totalSetsAllTime >= 21) return 'std';
+      return 'beg';
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calGrid');
+      const title = document.getElementById('calMonthTitle');
+      title.textContent = `${BN_MONTHS[viewMonth]} ${viewYear}`;
+
+      const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+      const monthRelapses = state.relapses.filter(d => d.startsWith(monthPrefix));
+      document.getElementById('monthRelapseCount').textContent = `${monthRelapses.length} বার`;
+
+      const relapseMap = {};
+      monthRelapses.forEach(d => {
+        relapseMap[d] = (relapseMap[d] || 0) + 1;
+      });
+
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayKey = getTodayKey();
+      const startKey = formatDateKey(new Date(NEW_YEAR_2027));
+
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-cell empty';
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell';
+
+        const count = relapseMap[dateKey] || 0;
+        if (count > 0) {
+          cell.classList.add('relapse');
+          cell.innerHTML = `<span>${day}</span>${count > 1 ? `<span class="relapse-dot">×${count}</span>` : ''}`;
+        } else {
+          cell.textContent = day;
+          if (dateKey >= startKey && dateKey < todayKey) {
+            cell.classList.add('clean');
+          }
+        }
+
+        if (dateKey === todayKey) {
+          cell.classList.add('today');
+        }
+        grid.appendChild(cell);
+      }
+    }
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    });
+
+    function updateStreakUI() {
+      const now = Date.now();
+      const milestoneBadge = document.getElementById('milestoneBadge');
+      const liveStreakText = document.getElementById('liveStreakText');
+      const nextGoalText = document.getElementById('nextGoalText');
+      const targetStatus = document.getElementById('targetStatus');
+
+      let days = 0;
+
+      if (now < state.streakStart) {
+        const waitMs = state.streakStart - now;
+        const h = Math.floor(waitMs / (60 * 60 * 1000));
+        const m = Math.floor((waitMs % (60 * 60 * 1000)) / (60 * 1000));
+        const s = Math.floor((waitMs % (60 * 1000)) / 1000);
+
+        milestoneBadge.textContent = '⏳ ২০২৭ শুরুর অপেক্ষা';
+        liveStreakText.textContent = `আর ${String(h).padStart(2, '0')} ঘণ্টা ${String(m).padStart(2, '0')} মি. ${String(s).padStart(2, '0')} সে.`;
+        nextGoalText.textContent = 'রাত ১২:০০টায় স্বয়ংক্রিয়ভাবে দিন ১ শুরু হবে';
+        targetStatus.textContent = '🎯 লক্ষ্য: ৩০ দিন';
+        targetStatus.className = 'badge green';
+      } else {
+        const diff = now - state.streakStart;
+        days = Math.floor(diff / DAY_MS);
+        const hours = Math.floor((diff % DAY_MS) / (60 * 60 * 1000));
+        const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+
+        if (days > state.bestDays) {
+          state.bestDays = days;
+          localStorage.setItem('kegel2027GitHubPro', JSON.stringify(state));
+        }
+
+        liveStreakText.textContent =
+          `${days} দিন ${String(hours).padStart(2, '0')} ঘণ্টা ${String(mins).padStart(2, '0')} মি.`;
+
+        if (days < 7) {
+          milestoneBadge.textContent = '🌱 ২০২৭ যাত্রা শুরু (ডিটক্স)';
+          nextGoalText.textContent = `পরবর্তী মাইলফলক: ৭ দিন (আর ${7 - days} দিন বাকি)`;
+          targetStatus.textContent = `🎯 ধাপ ১: ${days} / ৩০ দিন`;
+          targetStatus.className = 'badge green';
+        } else if (days < 15) {
+          milestoneBadge.textContent = '🥉 ৭+ দিন পূর্ণ (রিসেট সক্রিয়)';
+          nextGoalText.textContent = `পরবর্তী মাইলফলক: ১৫ দিন (আর ${15 - days} দিন বাকি)`;
+          targetStatus.textContent = `🎯 ধাপ ১: ${days} / ৩০ দিন`;
+          targetStatus.className = 'badge green';
+        } else if (days < 30) {
+          milestoneBadge.textContent = '🥈 ১৫+ দিন পূর্ণ (ফোকাস বৃদ্ধি)';
+          nextGoalText.textContent = `পরবর্তী মাইলফলক: ৩০ দিন (আর ${30 - days} দিন বাকি)`;
+          targetStatus.textContent = `🎯 ধাপ ১: ${days} / ৩০ দিন`;
+          targetStatus.className = 'badge green';
+        } else if (days < 60) {
+          milestoneBadge.textContent = '🥇 ৩০+ দিন পূর্ণ! (রিসেট সফল)';
+          nextGoalText.textContent = `পরবর্তী মাইলফলক: ৬০ দিন (আর ${60 - days} দিন বাকি)`;
+          targetStatus.textContent = `🏆 ৩০ দিন পার! (${days} দিন)`;
+          targetStatus.className = 'badge gold';
+        } else if (days < 90) {
+          milestoneBadge.textContent = '💎 ৬০+ দিন (ডায়মন্ড কন্ট্রোল)';
+          nextGoalText.textContent = `পরবর্তী মাইলফলক: ৯০ দিন (আর ${90 - days} দিন বাকি)`;
+          targetStatus.textContent = `👑 লেজেন্ড মোড (${days} দিন)`;
+          targetStatus.className = 'badge gold';
+        } else {
+          milestoneBadge.textContent = '👑 ৯০+ দিন (নতুন জীবন প্রতিষ্ঠিত)';
+          nextGoalText.textContent = `আপনি এখন সম্পূর্ণ আত্মনিয়ন্ত্রিত! (${days} দিন চলমান)`;
+          targetStatus.textContent = `👑 মাস্টার (${days} দিন)`;
+          targetStatus.className = 'badge gold';
+        }
+      }
+
+      document.getElementById('bestStreakText').textContent = `${state.bestDays} দিন`;
+      document.getElementById('totalKegelSetsText').textContent = `${state.totalSetsAllTime} সেট`;
+    }
+
+    document.getElementById('relapseBtn').addEventListener('click', () => {
+      if (confirm('আজকের তারিখটি ক্যালেন্ডারে লাল চিহ্নিত হবে এবং কাউন্টডাউন ০ থেকে নতুন করে শুরু হবে। নিশ্চিত করছেন?')) {
+        const todayKey = getTodayKey();
+        state.relapses.push(todayKey);
+        state.streakStart = Date.now();
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        saveState();
+      }
+    });
+
+    // Kegel Timer Logic
+    let holdDuration = 3;
+    let totalReps = 10;
+    let currentRep = 0;
+    let timeLeft = 3;
+    let phase = 'idle';
+    let timer = null;
+
+    const visualBox = document.getElementById('visualBox');
+    const phaseText = document.getElementById('phaseText');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const repDisplay = document.getElementById('repDisplay');
+    const startBtn = document.getElementById('startBtn');
+    const breathTip = document.getElementById('breathTip');
+    const cooldownBox = document.getElementById('cooldownBox');
+    const cooldownDisplay = document.getElementById('cooldownDisplay');
+
+    function applyLevel(levelKey, isManual = false) {
+      if (timer) stopTimer();
+      const targetTab = document.getElementById(`tab-${levelKey}`);
+      if (!targetTab) return;
+
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      targetTab.classList.add('active');
+      holdDuration = parseInt(targetTab.dataset.sec);
+      totalReps = parseInt(targetTab.dataset.reps);
+
+      if (isManual) {
+        state.manualLevel = levelKey;
+        localStorage.setItem('kegel2027GitHubPro', JSON.stringify(state));
+      }
+      resetTimer();
+      updateAutoHint();
+    }
+
+    function updateAutoHint() {
+      const hint = document.getElementById('autoProgressHint');
+      const tag = document.getElementById('autoLevelTag');
+      const sets = state.totalSetsAllTime;
+
+      if (state.manualLevel) {
+        tag.textContent = '🎛️ ম্যানুয়াল মোড';
+        hint.innerHTML = `ম্যানুয়াল লেভেল চালু। <u style="cursor:pointer;" onclick="enableAutoLevel()">অটো-লেভেল ফিরিয়ে আনুন</u>`;
+        return;
+      }
+
+      tag.textContent = '🤖 অটো-লেভেল চালু';
+      if (sets < 21) {
+        hint.textContent = `🌱 বিগিনার মোড (আর ${21 - sets} সেট পর অটো স্ট্যান্ডার্ড হবে)`;
+      } else if (sets < 60) {
+        hint.textContent = `⚡ স্ট্যান্ডার্ড মোডে উন্নীত! (আর ${60 - sets} সেট পর অ্যাডভান্সড)`;
+      } else {
+        hint.textContent = `🔥 সর্বোচ্চ অ্যাডভান্সড লেভেল আনলকড!`;
+      }
+    }
+
+    window.enableAutoLevel = function() {
+      state.manualLevel = null;
+      saveState();
+    };
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => applyLevel(tab.dataset.level, true));
+    });
+
+    function startPhase(newPhase) {
+      phase = newPhase;
+      timeLeft = holdDuration;
+      visualBox.className = 'visual-box ' + phase;
+      if (phase === 'hold') {
+        currentRep++;
+        phaseText.textContent = '💪 উপরে টেনে ধরুন (Hold)';
+        breathTip.textContent = '🌬️ শ্বাস আটকে রাখবেন না, স্বাভাবিকভাবে শ্বাস নিন।';
+        cue('hold');
+      } else {
+        phaseText.textContent = '🍃 নিচে ছেড়ে দিন (Rest)';
+        breathTip.textContent = '😌 পেশি পুরোপুরি শিথিল ও নরম ছেড়ে দিন।';
+        cue('rest');
+      }
+      renderTimer();
+    }
+
+    function renderTimer() {
+      timeDisplay.textContent = timeLeft;
+      repDisplay.textContent = `রেপ: ${currentRep} / ${totalReps}`;
+    }
+
+    function tick() {
+      timeLeft--;
+      if (timeLeft > 0) {
+        renderTimer();
+      } else {
+        if (phase === 'hold') startPhase('rest');
+        else if (phase === 'rest') {
+          if (currentRep < totalReps) startPhase('hold');
+          else completeSet();
+        }
+      }
+    }
+
+    function completeSet() {
+      stopTimer();
+      phase = 'idle';
+      visualBox.className = 'visual-box';
+      phaseText.textContent = '🎉 সেট সম্পন্ন!';
+      timeDisplay.textContent = '✓';
+      cue('done');
+
+      state.setsCount++;
+      state.totalSetsAllTime++;
+
+      if (state.setsCount < 3) {
+        state.cooldownEnd = Date.now() + COOLDOWN_MS;
+        breathTip.textContent = '⏳ পেশির বিশ্রামের জন্য ৩ ঘণ্টার কাউন্টডাউন শুরু হয়েছে।';
+      } else {
+        state.cooldownEnd = 0;
+        breathTip.textContent = '🌟 আজকের ৩টি সেটই সম্পন্ন! আগামীকাল আবার করুন।';
+      }
+      saveState();
+    }
+
+    function stopTimer() {
+      clearInterval(timer);
+      timer = null;
+      if (!isCooldownActive()) startBtn.textContent = '▶️ চালু করুন';
+    }
+
+    function resetTimer() {
+      stopTimer();
+      phase = 'idle';
+      currentRep = 0;
+      timeLeft = holdDuration;
+      visualBox.className = 'visual-box';
+      phaseText.textContent = '✨ প্রস্তুত';
+      breathTip.textContent = '🧘 পেট ও উরু শিথিল রাখুন, স্বাভাবিক শ্বাস নিন।';
+      renderTimer();
+      updateCooldownUI();
+    }
+
+    function isCooldownActive() {
+      return state.cooldownEnd > Date.now();
+    }
+
+    function formatHMS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateCooldownUI() {
+      const remaining = state.cooldownEnd - Date.now();
+      if (remaining > 0) {
+        cooldownBox.classList.add('active');
+        cooldownDisplay.textContent = formatHMS(remaining);
+        if (!timer) {
+          startBtn.disabled = true;
+          startBtn.textContent = '⏳ বিরতি চলছে';
+        }
+      } else {
+        if (state.cooldownEnd !== 0) {
+          state.cooldownEnd = 0;
+          localStorage.setItem('kegel2027GitHubPro', JSON.stringify(state));
+        }
+        cooldownBox.classList.remove('active');
+        if (!timer) {
+          startBtn.disabled = false;
+          startBtn.textContent = phase === 'idle' ? '▶️ শুরু করুন' : '▶️ চালু করুন';
+        }
+      }
+    }
+
+    setInterval(() => {
+      updateCooldownUI();
+      updateStreakUI();
+    }, 1000);
+
+    document.getElementById('skipCooldownBtn').addEventListener('click', () => {
+      if (confirm('৩ ঘণ্টা পূর্ণ হওয়ার আগেই কি বিরতি শেষ করতে চান?')) {
+        state.cooldownEnd = 0;
+        saveState();
+        resetTimer();
+      }
+    });
+
+    startBtn.addEventListener('click', () => {
+      if (isCooldownActive()) return;
+      if (timer) {
+        stopTimer();
+      } else {
+        if (phase === 'idle') {
+          currentRep = 0;
+          startPhase('hold');
+        }
+        startBtn.textContent = '⏸️ বিরতি (Pause)';
+        timer = setInterval(tick, 1000);
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', resetTimer);
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.dark = !state.dark;
+      saveState();
+    });
+
+    document.getElementById('vibToggle').addEventListener('click', () => {
+      state.vibrate = !state.vibrate;
+      if (state.vibrate && navigator.vibrate) navigator.vibrate(40);
+      saveState();
+    });
+
+    function updateUI() {
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('vibToggle').textContent = state.vibrate ? '📳 চালু' : '📴 বন্ধ';
+      document.getElementById('todaySets').textContent = `${state.setsCount} / 3 সেট`;
+
+      const activeLevel = state.manualLevel || getAutoLevel();
+      if (!timer && phase === 'idle') {
+        const targetTab = document.getElementById(`tab-${activeLevel}`);
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        targetTab.classList.add('active');
+        holdDuration = parseInt(targetTab.dataset.sec);
+        totalReps = parseInt(targetTab.dataset.reps);
+        timeLeft = holdDuration;
+        renderTimer();
+      }
+
+      updateAutoHint();
+      updateCooldownUI();
+      updateStreakUI();
+      renderCalendar();
+    }
+
+    loadSavedPhoto();
+    updateUI();
+  </script>
+</body>
+</html>
